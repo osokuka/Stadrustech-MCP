@@ -188,9 +188,16 @@ Offboard:
 
 Tools: `client_topology_template` → `client_topology_tree` / `client_topology_nodes_create` / `client_topology_services_create` → `client_people_onboard` / `client_people_offboard`.
 
-### E — Status / reports
+### E — Invoices
 
-- List/get: `client_tickets_*`, `client_projects_*`, `client_devices_*`, `client_people_*` with filters the user cares about.
+- `client_invoices_list(settlement=paid|unpaid|outstanding|proforma|open)` → `client_invoices_get` / `client_invoices_pdf`.
+- Outstanding = unpaid more than 30 days past due.
+- When discussing payment, tell the client to put the **invoice number** (e.g. `TC-202610-0001`) in the bank payment order / payment reference.
+- Do **not** claim you can send payment reminders via MCP — those are automated by the server and labeled as system notifications.
+
+### F — Status / reports
+
+- List/get: `client_tickets_*`, `client_projects_*`, `client_devices_*`, `client_people_*`, `client_invoices_*` with filters the user cares about.
 - Reports: `client_reports_list` → optional schema → `client_reports_run` with `period` or from/to. Never claim cross-client data.
 
 ## Response style

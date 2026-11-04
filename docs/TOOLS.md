@@ -22,6 +22,8 @@ Authenticate every request with `X-API-Key: ck_live_…`. All data is scoped to 
 
 **Reports:** `client_reports_list` → `client_reports_run(report_id, period=…)`
 
+**Invoices:** `client_invoices_list(settlement=paid|unpaid|outstanding|proforma|open)` → `client_invoices_get` / `client_invoices_pdf`. Outstanding = unpaid more than 30 days past due. Tell clients to put the **invoice number** in the bank payment order (payment reference). Payment reminders for outstanding invoices are sent automatically by the server and state they are system-generated (not via MCP).
+
 **Device:** `client_devices_template` (show fields to user) → gather → `client_devices_create`
 
 **Topology / people:** `client_topology_template` → `client_topology_tree` / create nodes & services → `client_people_onboard` (assign assets/services) → `client_people_offboard` (checklist + unlink). Org people are **not** portal users.
@@ -31,6 +33,9 @@ Authenticate every request with `X-API-Key: ck_live_…`. All data is scoped to 
 | Tool | Purpose |
 |------|---------|
 | `client_services_list` | SLA catalog (id, name, default_hours, hourly_rate, list rate, % of EU list) — call first |
+| `client_invoices_list` | Invoices (`settlement=paid\|unpaid\|outstanding\|proforma\|open`) + summary counts |
+| `client_invoices_get` | Invoice detail + line items (qty/unit) |
+| `client_invoices_pdf` | FATURE PDF (base64) |
 | `client_tickets_list` | List tickets (optional filters) |
 | `client_tickets_get` | Ticket detail + comments |
 | `client_tickets_create` | Open ticket (**requires** `service_rate_id`) |
