@@ -117,16 +117,19 @@ Tools: `client_services_list` → recommend → `client_tickets_create` → opti
 
 ```
 Checklist:
-- [ ] Project name (+ optional description)
-- [ ] Need brief / outcomes
+- [ ] Project name
+- [ ] Short objective description only (1–3 sentences) — NOT a checklist / WBS / “is complete when”
+- [ ] Need brief / outcomes → turned into **activities**, not description text
 - [ ] Timeframe: project start_date / end_date (YYYY-MM-DD) when user gives a window — do **not** put dates only in notes
-- [ ] ≥1 activity: each needs service_rate_id + estimated_hours (or accept default_hours) + name; set activity start/end dates when scheduling
+- [ ] ≥1 activity at create: each needs service_rate_id + estimated_hours (or default_hours) + name; optional activity description/dates
 - [ ] Optional materials: name, quantity, unit (no prices)
 - [ ] Estimate reviewed (client_project_estimate)
 - [ ] User confirmed submit (if submitting)
 ```
 
-Tools: `client_projects_create` (with dates) → `client_services_list` → recommend services per activity → `client_project_activities_create` / `_update` (with dates) → optional materials → `client_project_estimate` → `client_projects_submit` only when user asks and checklist ready.
+**Hard rule:** Never put work items, numbered requirements, CMMC/control lists, or completion criteria in `description`. Pass them as `activities=[{service_rate_id, name, estimated_hours?, description?}, …]` on **`client_projects_create`** (required). Add more later with `client_project_activities_create` if needed.
+
+Tools: `client_services_list` → recommend services per activity → confirm → **`client_projects_create(name, activities=[…], description=short objective, dates?)`** → optional materials / activity updates → `client_project_estimate` → `client_projects_submit` only when user asks and checklist ready.
 
 Edit only while **draft**. After submit, the client cannot change rates/scope (staff may).
 

@@ -14,7 +14,7 @@ Authenticate every request with `X-API-Key: ck_live_…`. All data is scoped to 
 
 **Ticket:** `client_services_list` → `client_tickets_create(service_rate_id=…)` → optional `client_tickets_add_comment`
 
-**Project:** `client_projects_create` (optional `start_date`/`end_date` YYYY-MM-DD) → `client_services_list` → `client_project_activities_create(service_rate_id=…, start_date=…, end_date=…)` → optional materials → `client_project_estimate` → `client_projects_submit`
+**Project:** `client_services_list` → **`client_projects_create(name, activities=[{service_rate_id,…}], description=short objective)`** (≥1 activity required; never dump checklists / “is complete when” into description) → optional materials / extra `client_project_activities_create` → `client_project_estimate` → `client_projects_submit`
 
 **Shared documents (read/review):** `client_project_documents_list` (optional `project_id`) → `client_project_documents_download` for file bytes. Only files staff marked visible to the client. Clients cannot upload/delete via MCP.
 
@@ -42,7 +42,7 @@ Authenticate every request with `X-API-Key: ck_live_…`. All data is scoped to 
 | `client_tickets_add_comment` | Public comment |
 | `client_projects_list` | List projects |
 | `client_projects_get` | Detail + estimate + `exports.draft_offer_pdf` links; **`include_offer_pdf=true`** embeds DRAFT PDF |
-| `client_projects_create` | New draft; optional `start_date` / `end_date` / `notes` |
+| `client_projects_create` | New draft **with `activities[]` (≥1)**; short objective in `description` only |
 | `client_projects_update` | Edit draft metadata + project dates |
 | `client_projects_submit` | draft → submitted (needs ≥1 activity) |
 | `client_project_estimate` | Labor Σ hours × catalog rate; **`as_pdf=true`** returns official DRAFT PDF (non-binding) |
