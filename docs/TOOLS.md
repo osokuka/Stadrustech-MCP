@@ -74,5 +74,7 @@ Authenticate every request with `X-API-Key: ck_live_…`. All data is scoped to 
 | `client_reports_list` | Allowed report ids |
 | `client_reports_schema` | Schema for one report |
 | `client_reports_run` | Run org-scoped report |
+| `client_reports_tickets_hours` | Read-only hours log report for this org |
+| `client_tickets_hour_logs` | Read one ticket's hour ledger (cannot add or delete) |
 
-Allowed `report_id` values: `tickets.summary`, `tickets.volume`, `sla.compliance`, `projects.hours`, `billing.invoices`.
+Allowed `report_id` values: `tickets.summary`, `tickets.volume`, `tickets.hours`, `sla.compliance`, `projects.hours`, `billing.invoices`.

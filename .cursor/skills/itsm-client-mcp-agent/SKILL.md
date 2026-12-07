@@ -202,6 +202,7 @@ Tools: `client_topology_template` → `client_topology_tree` / `client_topology_
 
 - List/get: `client_tickets_*`, `client_projects_*`, `client_devices_*`, `client_people_*`, `client_invoices_*` with filters the user cares about.
 - Reports: `client_reports_list` → optional schema → `client_reports_run` with `period` or from/to. Never claim cross-client data.
+- Hours (read-only): `client_tickets_hour_logs(ticket_id)` or `client_reports_tickets_hours` / `client_reports_run(report_id="tickets.hours")`. Includes pending tickets and non-billable hours. This key cannot add or delete hours.
 
 ## Response style
 
